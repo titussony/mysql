@@ -1,0 +1,304 @@
+mca@mca-HP-Pro-Tower-280-G9-E-PCI-Desktop-PC:~$ sudo mysql
+[sudo] password for mca: 
+Sorry, try again.
+[sudo] password for mca: 
+Sorry, try again.
+[sudo] password for mca: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.44-0ubuntu0.22.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database cls;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> use cls;
+Database changed
+mysql> create table employe(employe_id int(10),name varchar(20),place varchar(20),phone_no int(20),department_name varchar(20),job_id int(20),salary int(20));
+Query OK, 0 rows affected, 4 warnings (0.03 sec)
+
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| employe_id      | int         | YES  |     | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | int         | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> truncate table employe;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> dec employe;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dec employe' at line 1
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| employe_id      | int         | YES  |     | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | int         | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> create table department(dept_name varchar(20),employe_id int(20),name varchar (20));
+Query OK, 0 rows affected, 1 warning (0.07 sec)
+
+mysql> show tables;
++---------------+
+| Tables_in_cls |
++---------------+
+| department    |
+| employe       |
++---------------+
+2 rows in set (0.00 sec)
+
+mysql> desc department;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| dept_name  | varchar(20) | YES  |     | NULL    |       |
+| employe_id | int         | YES  |     | NULL    |       |
+| name       | varchar(20) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table employe add hire_Date date;
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| employe_id      | int         | YES  |     | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | int         | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
+| hire_Date       | date        | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+8 rows in set (0.01 sec)
+
+mysql> alter table employe mpdify column job_id varchar(20);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'mpdify column job_id varchar(20)' at line 1
+mysql> alter table employe modify column job_id varchar(20);
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from employe;
+Empty set (0.00 sec)
+
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| employe_id      | int         | YES  |     | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | varchar(20) | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
+| hire_Date       | date        | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table employe rename column  empoye_id to e_no;
+ERROR 1054 (42S22): Unknown column 'empoye_id' in 'employe'
+mysql> alter table employe rename column  employe_id to e_no;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| e_no            | int         | YES  |     | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | varchar(20) | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
+| hire_Date       | date        | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table employe modifty column job-id varchar(25);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'modifty column job-id varchar(25)' at line 1
+mysql> alter table employe modify column job-id varchar(25);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-id varchar(25)' at line 1
+mysql> alter table employe modify column job_id varchar(25);
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+mysql> insert into employe(e_no,name,salary)values('1','roy','2000')('2','cer','3000');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '('2','cer','3000')' at line 1
+mysql> insert into employe(e_no,name,salary)values('1','roy','2000');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| e_no            | int         | YES  |     | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | varchar(25) | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
+| hire_Date       | date        | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> select * from employe;
++------+------+-------+----------+-----------------+--------+--------+-----------+
+| e_no | name | place | phone_no | department_name | job_id | salary | hire_Date |
++------+------+-------+----------+-----------------+--------+--------+-----------+
+|    1 | roy  | NULL  |     NULL | NULL            | NULL   |   2000 | NULL      |
++------+------+-------+----------+-----------------+--------+--------+-----------+
+1 row in set (0.00 sec)
+
+mysql> turnicate employe;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'turnicate employe' at line 1
+mysql> turncate table employe;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'turncate table employe' at line 1
+mysql> truncate table employe;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| e_no            | int         | YES  |     | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | varchar(25) | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
+| hire_Date       | date        | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> select * FROM employe;
+Empty set (0.01 sec)
+
+mysql> insert into employe(e_no,name,salary)values('1','roy','2000');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employe(e_no,name,salary)values('21','rloy','2000');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employe;
++------+------+-------+----------+-----------------+--------+--------+-----------+
+| e_no | name | place | phone_no | department_name | job_id | salary | hire_Date |
++------+------+-------+----------+-----------------+--------+--------+-----------+
+|    1 | roy  | NULL  |     NULL | NULL            | NULL   |   2000 | NULL      |
+|   21 | rloy | NULL  |     NULL | NULL            | NULL   |   2000 | NULL      |
++------+------+-------+----------+-----------------+--------+--------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> alter table emploe add primary key(e_no);
+ERROR 1146 (42S02): Table 'cls.emploe' doesn't exist
+mysql> alter table employe  add primary key(e_no);
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employe;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| e_no            | int         | NO   | PRI | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | varchar(25) | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
+| hire_Date       | date        | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table department add primary key(dept_no
+    -> 
+    -> alter table department add primary key(dept_noc
+    -> d
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'alter table department add primary key(dept_noc
+d' at line 3
+mysql> desc department;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| dept_name  | varchar(20) | YES  |     | NULL    |       |
+| employe_id | int         | YES  |     | NULL    |       |
+| name       | varchar(20) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table department renname column dept_name to dept_no;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'renname column dept_name to dept_no' at line 1
+mysql> alter table department rename column dept_name to dept_no;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table department add primary key(dept_no);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employe drop hire_date;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> rename table employe to  empi;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc table;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> desc table employe;
+ERROR 1146 (42S02): Table 'cls.employe' doesn't exist
+mysql> desc employe;
+ERROR 1146 (42S02): Table 'cls.employe' doesn't exist
+mysql> desc employee;
+ERROR 1146 (42S02): Table 'cls.employee' doesn't exist
+mysql> desc empi;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| e_no            | int         | NO   | PRI | NULL    |       |
+| name            | varchar(20) | YES  |     | NULL    |       |
+| place           | varchar(20) | YES  |     | NULL    |       |
+| phone_no        | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| job_id          | varchar(25) | YES  |     | NULL    |       |
+| salary          | int         | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> 
+
+
+

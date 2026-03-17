@@ -1,0 +1,323 @@
+mca@mca-HP-Pro-Tower-280-G9-E-PCI-Desktop-PC:~$ sudo mysql
+[sudo] password for mca: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.44-0ubuntu0.22.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database firm;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> use firm
+Database changed
+mysql> create table department(person_id int(20) primary key,name varchar(50) not null,aadhar_no int(20) not null unique,age
+int(20) check(age>18));
+Query OK, 0 rows affected, 3 warnings (0.04 sec)
+
+mysql> desc department;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| person_id | int         | NO   | PRI | NULL    |       |
+| name      | varchar(50) | NO   |     | NULL    |       |
+| aadhar_no | int         | NO   | UNI | NULL    |       |
+| age       | int         | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.02 sec)
+
+mysql> reaname table department to person;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'reaname table department to person' at line 1
+mysql> rename table department to person;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc person;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| person_id | int         | NO   | PRI | NULL    |       |
+| name      | varchar(50) | NO   |     | NULL    |       |
+| aadhar_no | int         | NO   | UNI | NULL    |       |
+| age       | int         | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+mysql> create table order(order_id int(20) primary key,order_name varchar(50) ot null, person_id int(20) foreign key (personal_id) Referencer pesons
+    -> create table order(order_id int(20) primary key,order_name varchar(50) ot null, person_id int(20) foreign key (personal_id) Referencer persons
+    -> sdgf
+    -> wef;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int(20) primary key,order_name varchar(50) ot null, person_id int' at line 1
+mysql> create table order(order_id int(20) primary key,order_name varchar(50) ot null, person_id int(20) ,constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int(20) primary key,order_name varchar(50) ot null, person_id int' at line 1
+mysql> create table order(order_id int(20) primary key,order_name varchar(50) ot null, person_id int(20),constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int(20) primary key,order_name varchar(50) ot null, person_id int' at line 1
+mysql> create table order(order_id int(20) primary key,order_name varchar(50) not null, person_id int(20),constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int(20) primary key,order_name varchar(50) not null, person_id in' at line 1
+mysql> create table order(order_id int(20) primary key,order_name varchar(50) not null, person_id int(20),constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int(20) primary key,order_name varchar(50) not null, person_id in' at line 1
+mysql> create table order(order_id int(20) primary key,order_name varchar(50) not null, person_id int(20),constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int(20) primary key,order_name varchar(50) not null, person_id in' at line 1
+mysql> create table order(order_id int primary key,order_name varchar(50) not null, person_id int,constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int primary key,order_name varchar(50) not null, person_id int,co' at line 1
+mysql> create table order(orderid int primary key,order_name varchar(50) not null, person_id int,constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(orderid int primary key,order_name varchar(50) not null, person_id int,con' at line 1
+mysql> create table order(order_id int primary key,order_name varchar(50) not null, person_id int,constraint fk_person foreign key(person_id) references person(personal_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order(order_id int primary key,order_name varchar(50) not null, person_id int,co' at line 1
+mysql> create table orders(order_id int primary key,order_name varchar(50) NOT NULL,person_id int,foreign key(person_id) REFERENCES persons(person_id));
+ERROR 1824 (HY000): Failed to open the referenced table 'persons'
+mysql> create table orders(order_id int primary key,order_name varchar(50) NOT NULL,person_id int,foreign key(person_id) REFERENCES person(person_id));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc orders;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| order_id   | int         | NO   | PRI | NULL    |       |
+| order_name | varchar(50) | NO   |     | NULL    |       |
+| person_id  | int         | YES  | MUL | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> alter table orders add primary key(order_id);
+ERROR 1068 (42000): Multiple primary key defined
+mysql> create table employe(order_id int ,order_name varchar(50) NOT NULL,person_id int);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> alter table employe rename column oder_id to emp_no;
+ERROR 1054 (42S22): Unknown column 'oder_id' in 'employe'
+mysql> alter table employe rename column order__id to emp_no;
+ERROR 1054 (42S22): Unknown column 'order__id' in 'employe'
+mysql> alter table employe rename column order_id to emp_no;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employe add primary key(emp_no);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> create table department(dept_no int ,order_name varchar(50) NOT NULL,person_id int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> alter table department add primary key(dept_no);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>  desc employe;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| emp_no     | int         | NO   | PRI | NULL    |       |
+| order_name | varchar(50) | NO   |     | NULL    |       |
+| person_id  | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table employe rename column perosn_id to dep_no;
+ERROR 1054 (42S22): Unknown column 'perosn_id' in 'employe'
+mysql> alter table employe rename column peroson_id to dep_no;
+ERROR 1054 (42S22): Unknown column 'peroson_id' in 'employe'
+mysql> alter table employe rename column person_id to dep_no;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employe rename oder_name  to name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to name' at line 1
+mysql> alter table employe rename order_name  to name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to name' at line 1
+mysql> alter table employe rename order_name to name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to name' at line 1
+mysql> alter table employe rename column order_name to name;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table  employe add foreign key(dep_no)References department(dep-no) on delete cascade;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-no) on delete cascade' at line 1
+mysql> desc employe;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| emp_no | int         | NO   | PRI | NULL    |       |
+| name   | varchar(50) | NO   |     | NULL    |       |
+| dep_no | int         | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> alter table  employe add foreign key(dep_no)References department(dep_no) on delete cascade;
+ERROR 3734 (HY000): Failed to add the foreign key constraint. Missing column 'dep_no' for constraint 'employe_ibfk_1' in the referenced table 'department'
+mysql> alter table  employe modify name  to int;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to int' at line 1
+mysql> alter table  employe modify name to int;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to int' at line 1
+mysql> 
+mysql> 
+mysql> alter table  employe modify name to int;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to int' at line 1
+mysql> alter table employe modify name  int;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> lter table  employe add foreign key(dep_no)References department(dep_no) on delete cascade;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'lter table  employe add foreign key(dep_no)References department(dep_no) on dele' at line 1
+mysql> alter table  employe add foreign key(dep_no)References department(dep_no) on delete cascade;
+ERROR 3734 (HY000): Failed to add the foreign key constraint. Missing column 'dep_no' for constraint 'employe_ibfk_1' in the referenced table 'department'
+mysql> alter table  employe add foreign key(dep_no)References department(person_id) on delete cascade;
+ERROR 1822 (HY000): Failed to add the foreign key constraint. Missing index for constraint 'employe_ibfk_1' in the referenced table 'department'
+mysql> alter table  employe add foreign key(dep_no)References department(person_id) on delete cascade;alte;
+ERROR 1822 (HY000): Failed to add the foreign key constraint. Missing index for constraint 'employe_ibfk_1' in the referenced table 'department'
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'alte' at line 1
+mysql> alter table  employe add foreign key(dep_no)References department(person_id) on delete cascade;
+ERROR 1822 (HY000): Failed to add the foreign key constraint. Missing index for constraint 'employe_ibfk_1' in the referenced table 'department'
+mysql> desc department;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| dept_no    | int         | NO   | PRI | NULL    |       |
+| order_name | varchar(50) | NO   |     | NULL    |       |
+| person_id  | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table  employe add foreign keyemp_n()References department(person_id) on delete cascade;
+[1]+  Stopped                 sudo mysql
+mca@mca-HP-Pro-Tower-280-G9-E-PCI-Desktop-PC:~$ sudo mysql
+[sudo] password for mca: 
+^[[ASorry, try again.
+[sudo] password for mca: 
+Sorry, try again.
+[sudo] password for mca: 
+sudo: 3 incorrect password attempts
+mca@mca-HP-Pro-Tower-280-G9-E-PCI-Desktop-PC:~$ sudo mysql
+[sudo] password for mca: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.44-0ubuntu0.22.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use firm
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> desc department;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| dept_no    | int         | NO   | PRI | NULL    |       |
+| order_name | varchar(50) | NO   |     | NULL    |       |
+| person_id  | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> desc employe;
++--------+------+------+-----+---------+-------+
+| Field  | Type | Null | Key | Default | Extra |
++--------+------+------+-----+---------+-------+
+| emp_no | int  | NO   | PRI | NULL    |       |
+| name   | int  | YES  |     | NULL    |       |
+| dep_no | int  | YES  |     | NULL    |       |
++--------+------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table department rename column dept_no to dep_no;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employee add foreign key(dep_no)references department(dep_no) on delete cascade;
+ERROR 1146 (42S02): Table 'firm.employee' doesn't exist
+mysql> alter table employe add foreign key(dep_no)references department(dep_no) on delete cascade;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employe;
++--------+------+------+-----+---------+-------+
+| Field  | Type | Null | Key | Default | Extra |
++--------+------+------+-----+---------+-------+
+| emp_no | int  | NO   | PRI | NULL    |       |
+| name   | int  | YES  |     | NULL    |       |
+| dep_no | int  | YES  | MUL | NULL    |       |
++--------+------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> desc department;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| dep_no     | int         | NO   | PRI | NULL    |       |
+| order_name | varchar(50) | NO   |     | NULL    |       |
+| person_id  | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table order drop primary key;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order drop primary key' at line 1
+mysql> desc order;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order' at line 1
+mysql> alter table orders drop primary key;
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc orders;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| order_id   | int         | NO   |     | NULL    |       |
+| order_name | varchar(50) | NO   |     | NULL    |       |
+| person_id  | int         | YES  | MUL | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> drop employe;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'employe' at line 1
+mysql> drop table employe;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table employees( sl_no int(20),job_type varchar(30));
+Query OK, 0 rows affected, 1 warning (0.04 sec)
+
+mysql> insert into employees(1,'HR'),(2,'FINANCE'),(3,'I.T'),(4,'MARKETING'));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '1,'HR'),(2,'FINANCE'),(3,'I.T'),(4,'MARKETING'))' at line 1
+mysql> insert into employees('1','HR'),('2','FINANCE'),('3','I.T'),('1','MARKETING');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''1','HR'),('2','FINANCE'),('3','I.T'),('1','MARKETING')' at line 1
+mysql> insert into employees(1,'HR'),(2,'FINANCE'),(3,'I.T'),(4,'MARKETING');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '1,'HR'),(2,'FINANCE'),(3,'I.T'),(4,'MARKETING')' at line 1
+mysql> insert into employees values (1,'HR'),(2,'FINANCE'),(3,'I.T'),(4,'MARKETING');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from employees;
++-------+-----------+
+| sl_no | job_type  |
++-------+-----------+
+|     1 | HR        |
+|     2 | FINANCE   |
+|     3 | I.T       |
+|     4 | MARKETING |
++-------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> rename table employees to department;
+ERROR 1050 (42S01): Table 'department' already exists
+mysql> rename table employees to departments;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> alter table departments rename column sl_no to dept_no;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> des
+
+
+
+

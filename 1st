@@ -1,0 +1,133 @@
+mca@mca-HP-Pro-Tower-280-G9-E-PCI-Desktop-PC:~$ sudo mysql
+[sudo] password for mca: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.44-0ubuntu0.22.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database college
+    -> use college
+    -> create database college;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'use college
+create database college' at line 2
+mysql> create database college;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use college;
+Database changed
+mysql> create table student(roll_no int(10),name varchar(50),date_of_birth date,place char,phone_no int(10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table student(roll_no int(10),name varchar(50),date_of_birth date,place char,phone_no int(10));
+Query OK, 0 rows affected, 2 warnings (0.05 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_college |
++-------------------+
+| student           |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> desc student
+    -> desc student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'desc student' at line 2
+mysql> desc student;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| roll_no       | int         | YES  |     | NULL    |       |
+| name          | varchar(50) | YES  |     | NULL    |       |
+| date_of_birth | date        | YES  |     | NULL    |       |
+| place         | char(1)     | YES  |     | NULL    |       |
+| phone_no      | int         | YES  |     | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+5 rows in set (0.02 sec)
+
+mysql> craeate table course(code int(10),name varchar(20),credit int(20));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'craeate table course(code int(10),name varchar(20),credit int(20))' at line 1
+mysql> create table course(code int(10),name varchar(20),credit int(20));
+Query OK, 0 rows affected, 2 warnings (0.05 sec)
+
+mysql> desc course;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| code   | int         | YES  |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| credit | int         | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql>  alter table student drop phone_no;
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| roll_no       | int         | YES  |     | NULL    |       |
+| name          | varchar(50) | YES  |     | NULL    |       |
+| date_of_birth | date        | YES  |     | NULL    |       |
+| place         | char(1)     | YES  |     | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> alter table student add adhar_no varchar(20);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| roll_no       | int         | YES  |     | NULL    |       |
+| name          | varchar(50) | YES  |     | NULL    |       |
+| date_of_birth | date        | YES  |     | NULL    |       |
+| place         | char(1)     | YES  |     | NULL    |       |
+| adhar_no      | varchar(20) | YES  |     | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> alter table student modify column roll_no varchar(20):
+    -> alter table student modify column roll_no varchar(20);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ':
+alter table student modify column roll_no varchar(20)' at line 1
+mysql> alter table student modify column roll_no varchar(20);
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student
+    -> desc student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'desc student' at line 2
+mysql> desc student;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| roll_no       | varchar(20) | YES  |     | NULL    |       |
+| name          | varchar(50) | YES  |     | NULL    |       |
+| date_of_birth | date        | YES  |     | NULL    |       |
+| place         | char(1)     | YES  |     | NULL    |       |
+| adhar_no      | varchar(20) | YES  |     | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> drop table student;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> drop table course;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> drop database college;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> https://mangalam.ac.in/https://mangalam.ac.in/
+
+

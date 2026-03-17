@@ -1,0 +1,466 @@
+mca@mca-HP-Pro-Tower-280-G9-E-PCI-Desktop-PC:~$ sudo mysql
+[sudo] password for mca: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 8.0.45-0ubuntu0.22.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> 
+mysql> DELIMITER //
+mysql> CREATE PROCEDURE
+    -> greatest of three(
+    -> IN a INT,
+    -> IN b INT,
+    -> IN c INT
+    -> )
+    -> BEGIN DECLARE greatest INT;
+    -> IF a >= b AND a>=c THEN
+    -> SET greatest = a;
+    -> ELSEIF b >= AND b >=c THEN
+    -> SET greatest = b;
+    -> ELSE
+    -> SET greatest = c;
+    -> END IF;
+    -> SELECT greatest AS
+    -> greatest_number;
+    -> END //
+ERROR 1046 (3D000): No database selected
+mysql> USE procdure
+Database changed
+mysql> DELIMITER //
+mysql> CREATE PROCEDURE
+    -> greatest of three(
+    -> IN a INT,
+    -> IN b INT,
+    -> IN c INT
+    -> )
+    -> BEGIN
+    -> DECLARE greatest INT;
+    -> IF a >= b AND a >= c THEN
+    -> SET greatest = a;
+    -> ELSEIF b >= a AND b >= c THEN
+    -> SET greatest = b;
+    -> ELSE
+    -> SET greatest = c;
+    -> END IF;
+    -> SELECT greatest AS greatest_number;
+    -> END //
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'of three(
+IN a INT,
+IN b INT,
+IN c INT
+)
+BEGIN
+DECLARE greatest INT;
+IF a >= b A' at line 2
+mysql> USE your_database_name;
+ERROR 1049 (42000): Unknown database 'your_database_name;'
+mysql> 
+mysql> DELIMITER //
+mysql> 
+mysql> CREATE PROCEDURE greatest_of_three(
+    ->     IN a INT,
+    ->     IN b INT,
+    ->     IN c INT
+    -> )
+    -> BEGIN
+    ->     DECLARE greatest INT;
+    -> 
+    ->     IF a >= b AND a >= c THEN
+    ->         SET greatest = a;
+    -> 
+    ->     ELSEIF b >= a AND b >= c THEN
+    ->         SET greatest = b;
+    -> 
+    ->     ELSE
+    ->         SET greatest = c;
+    ->     END IF;
+    -> 
+    ->     SELECT greatest AS greatest_number;
+    -> END //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> CALL greatest_of_three(10,25,15);
++-----------------+
+| greatest_number |
++-----------------+
+|              25 |
++-----------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL greatest_of_three(10,25,195);
++-----------------+
+| greatest_number |
++-----------------+
+|             195 |
++-----------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> CREATE PROCEDURE FindFactorial(
+    ->     IN num INT
+    -> )
+    -> BEGIN
+    ->     DECLARE i INT DEFAULT 1;
+    ->     DECLARE fact BIGINT DEFAULT 1;
+    -> 
+    ->     WHILE i <= num DO
+    ->         SET fact = fact * i;
+    ->         SET i = i + 1;
+    ->     END WHILE;
+    -> 
+    ->     SELECT fact AS Factorial;
+    -> END //
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> CALL FindFactorial(5);
++-----------+
+| Factorial |
++-----------+
+|       120 |
++-----------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> CREATE PROCEDURE FindGreatest(
+    ->     IN num1 INT,
+    ->     IN num2 INT,
+    ->     IN num3 INT
+    -> )
+    -> BEGIN
+    ->     DECLARE greatest INT;
+    -> 
+    ->     IF num1 >= num2 AND num1 >= num3 THEN
+    ->         SET greatest = num1;
+    ->     ELSEIF num2 >= num1 AND num2 >= num3 THEN
+    ->         SET greatest = num2;
+    ->     ELSE
+    ->         SET greatest = num3;
+    ->     END IF;
+    -> 
+    ->     SELECT greatest AS Greatest_Number;
+    -> END //
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> delimiter //
+mysql> DROP PROCEDURE IF EXISTS grade_calc //
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> 
+mysql> CREATE PROCEDURE grade_calc(IN mark INT)
+    -> BEGIN
+    ->     IF mark >= 90 THEN
+    ->         SELECT 'Grade A' AS Grade;
+    ->     ELSEIF mark >= 80 THEN
+    ->         SELECT 'Grade B' AS Grade;
+    ->     ELSEIF mark >= 70 THEN
+    ->         SELECT 'Grade C' AS Grade;
+    ->     ELSEIF mark >= 60 THEN
+    ->         SELECT 'Grade D' AS Grade;
+    ->     ELSE
+    ->         SELECT 'Grade F' AS Grade;
+    ->     END IF;
+    -> END //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CALL grade_calc(85);
+    -> delimiter;
+    -> CALL grade_calc(85);
+    -> DELIMITER;
+    -> CALL grade_calc(85);
+    -> 
+    -> \
+    -> CALL grade_calc(85);
+    -> delimiter;
+    -> 
+    -> ^C
+mysql> delimiter;
+    -> CALL grade_calc(85);
+    -> ^C
+mysql> DELIMITER //
+mysql> DROP PROCEDURE IF EXISTS factorial_num //
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> 
+mysql> CREATE PROCEDURE factorial_num(IN n INT)
+    -> BEGIN
+    ->     DECLARE i INT DEFAULT 1;
+    ->     DECLARE fact BIGINT DEFAULT 1;
+    -> 
+    ->     WHILE i <= n DO
+    ->         SET fact = fact * i;
+    ->         SET i = i + 1;
+    ->     END WHILE;
+    -> 
+    ->     SELECT fact AS Factorial;
+    -> END //
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DELIMITER;
+    -> CALL grade_calc(85);
+    -> ^C
+mysql> DELIMITER //
+mysql> 
+mysql> CREATE PROCEDURE grade_calc(IN mark INT)
+    -> BEGIN
+    ->     IF mark >= 90 THEN
+    ->         SELECT 'Grade A' AS Grade;
+    ->     ELSEIF mark >= 80 THEN
+    ->         SELECT 'Grade B' AS Grade;
+    ->     ELSEIF mark >= 70 THEN
+    ->         SELECT 'Grade C' AS Grade;
+    ->     ELSEIF mark >= 60 THEN
+    ->         SELECT 'Grade D' AS Grade;
+    ->     ELSE
+    ->         SELECT 'Grade F' AS Grade;
+    ->     END IF;
+    -> END //
+ERROR 1304 (42000): PROCEDURE grade_calc already exists
+mysql> 
+mysql> DELIMITER ;
+mysql> CALL grade_calc(85);
++---------+
+| Grade   |
++---------+
+| Grade B |
++---------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> DROP PROCEDURE IF EXISTS reverse_number //
+Query OK, 0 rows affected, 1 warning (0.02 sec)
+
+mysql> 
+mysql> CREATE PROCEDURE reverse_number(IN num INT)
+    -> BEGIN
+    ->     DECLARE rev INT DEFAULT 0;
+    ->     DECLARE rem INT;
+    -> 
+    ->     WHILE num > 0 DO
+    ->         SET rem = num % 10;
+    ->         SET rev = rev * 10 + rem;
+    ->         SET num = num DIV 10;
+    ->     END WHILE;
+    -> 
+    ->     SELECT rev AS Reversed_Number;
+    -> END //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> CALL reverse_number(1234);
++-----------------+
+| Reversed_Number |
++-----------------+
+|            4321 |
++-----------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> DROP PROCEDURE IF EXISTS sum_series //
+Query OK, 0 rows affected, 1 warning (0.02 sec)
+
+mysql> 
+mysql> CREATE PROCEDURE sum_series(IN n INT)
+    -> BEGIN
+    ->     DECLARE total INT DEFAULT 0;
+    ->     DECLARE i INT DEFAULT 1;
+    -> 
+    ->     WHILE i <= n DO
+    ->         SET total = total + i;
+    ->         SET i = i + 1;
+    ->     END WHILE;
+    -> 
+    ->     SELECT total AS Sum_Result;
+    -> END //
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> CALL sum_series(10);
++------------+
+| Sum_Result |
++------------+
+|         55 |
++------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DROP TABLE IF EXISTS account;
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> 
+mysql> CREATE TABLE account(
+    ->     account_id INT PRIMARY KEY,
+    ->     balance INT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> INSERT INTO account VALUES
+    -> (100,10000),
+    -> (101,4000),
+    -> (102,15000),
+    -> (103,1000);
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> DELIMITER //
+mysql> 
+mysql> DROP PROCEDURE IF EXISTS withdraw_amount //
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> 
+mysql> CREATE PROCEDURE withdraw_amount(
+    ->     IN acc_id INT,
+    ->     IN amount INT
+    -> )
+    -> BEGIN
+    ->     DECLARE current_balance INT;
+    -> 
+    ->     SELECT balance INTO current_balance
+    ->     FROM account
+    ->     WHERE account_id = acc_id;
+    -> 
+    ->     IF current_balance IS NULL THEN
+    ->         SELECT 'Account does not exist' AS Message;
+    -> 
+    ->     ELSEIF current_balance - amount < 1000 THEN
+    ->         SELECT 'Withdrawal denied: Minimum balance must be 1000' AS Message;
+    -> 
+    ->     ELSE
+    ->         UPDATE account
+    ->         SET balance = balance - amount
+    ->         WHERE account_id = acc_id;
+    -> 
+    ->         SELECT 'Withdrawal successful' AS Message,
+    ->                balance AS New_Balance
+    ->         FROM account
+    ->         WHERE account_id = acc_id;
+    ->     END IF;
+    -> END //
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> CALL withdraw_amount(101, 2000);
++-----------------------+-------------+
+| Message               | New_Balance |
++-----------------------+-------------+
+| Withdrawal successful |        2000 |
++-----------------------+-------------+
+1 row in set (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> DROP FUNCTION IF EXISTS sum_of_digits //
+Query OK, 0 rows affected, 1 warning (0.02 sec)
+
+mysql> 
+mysql> CREATE FUNCTION sum_of_digits(n INT)
+    -> RETURNS INT
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE sumd INT DEFAULT 0;
+    -> 
+    ->     WHILE n > 0 DO
+    ->         SET sumd = sumd + (n % 10);
+    ->         SET n = n DIV 10;
+    ->     END WHILE;
+    -> 
+    ->     RETURN sumd;
+    -> END //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> SELECT sum_of_digits(1234);
++---------------------+
+| sum_of_digits(1234) |
++---------------------+
+|                  10 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE IF EXISTS employee;
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> 
+mysql> CREATE TABLE employee(
+    ->     emp_id INT PRIMARY KEY,
+    ->     emp_name VARCHAR(50),
+    ->     salary INT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> INSERT INTO employee VALUES
+    -> (1,'Arun',30000),
+    -> (2,'Rahul',45000),
+    -> (3,'Meena',50000);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> DELIMITER //
+mysql> 
+mysql> DROP FUNCTION IF EXISTS get_salary //
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> 
+mysql> CREATE FUNCTION get_salary(eid INT)
+    -> RETURNS INT
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE sal INT;
+    -> 
+    ->     SELECT salary INTO sal
+    ->     FROM employee
+    ->     WHERE emp_id = eid;
+    -> 
+    ->     RETURN sal;
+    -> END //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> SELECT get_salary(2);
++---------------+
+| get_salary(2) |
++---------------+
+|         45000 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> DELIMITER ;
+mysql> 
+
+

@@ -1,0 +1,187 @@
+mca@mca-HP-Pro-Tower-280-G9-E-PCI-Desktop-PC:~$ mongosh
+Current Mongosh Log ID:	69b91485466cc4e35b8de665
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.10
+Using MongoDB:		8.2.2
+Using Mongosh:		2.5.10
+mongosh 2.8.1 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-03-17T13:44:44.437+05:30: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2026-03-17T13:44:44.517+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+   2026-03-17T13:44:44.517+05:30: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-03-17T13:44:44.518+05:30: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-03-17T13:44:44.518+05:30: We suggest setting the contents of sysfsFile to 0.
+   2026-03-17T13:44:44.518+05:30: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+------
+
+test> use studentDB
+switched to db studentDB
+studentDB> db.student.insertMany([
+... { rollno: 1, name: "Arun", department: "MCA", semester: 2, cgpa: 8.1 },
+... { rollno: 2, name: "Bina", department: "BCA", semester: 3, cgpa: 7.5 },
+... { rollno: 3, name: "Charan", department: "MCA", semester: 2, cgpa: 8.7 },
+... { rollno: 4, name: "Diya", department: "BSc", semester: 1, cgpa: 6.9 },
+... { rollno: 5, name: "Eshan", department: "MCA", semester: 3, cgpa: 8.3 },
+... { rollno: 6, name: "Fathima", department: "BCA", semester: 2, cgpa: 7.8 },
+... { rollno: 7, name: "Gokul", department: "MCA", semester: 2, cgpa: 8.0 },
+... { rollno: 8, name: "Hima", department: "BSc", semester: 4, cgpa: 7.2 },
+... { rollno: 9, name: "Irshad", department: "MCA", semester: 3, cgpa: 8.5 },
+... { rollno: 10, name: "Jinu", department: "BCA", semester: 1, cgpa: 7.0 }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69b914b6466cc4e35b8de666'),
+    '1': ObjectId('69b914b6466cc4e35b8de667'),
+    '2': ObjectId('69b914b6466cc4e35b8de668'),
+    '3': ObjectId('69b914b6466cc4e35b8de669'),
+    '4': ObjectId('69b914b6466cc4e35b8de66a'),
+    '5': ObjectId('69b914b6466cc4e35b8de66b'),
+    '6': ObjectId('69b914b6466cc4e35b8de66c'),
+    '7': ObjectId('69b914b6466cc4e35b8de66d'),
+    '8': ObjectId('69b914b6466cc4e35b8de66e'),
+    '9': ObjectId('69b914b6466cc4e35b8de66f')
+  }
+}
+studentDB> db.student.find({ department: "MCA" })
+[
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de666'),
+    rollno: 1,
+    name: 'Arun',
+    department: 'MCA',
+    semester: 2,
+    cgpa: 8.1
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de668'),
+    rollno: 3,
+    name: 'Charan',
+    department: 'MCA',
+    semester: 2,
+    cgpa: 8.7
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66a'),
+    rollno: 5,
+    name: 'Eshan',
+    department: 'MCA',
+    semester: 3,
+    cgpa: 8.3
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66c'),
+    rollno: 7,
+    name: 'Gokul',
+    department: 'MCA',
+    semester: 2,
+    cgpa: 8
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66e'),
+    rollno: 9,
+    name: 'Irshad',
+    department: 'MCA',
+    semester: 3,
+    cgpa: 8.5
+  }
+]
+studentDB> db.student.updateMany(
+...   { department: "MCA" },
+...   { $set: { semester: 1 } }
+... )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+studentDB> db.student.find()
+[
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de666'),
+    rollno: 1,
+    name: 'Arun',
+    department: 'MCA',
+    semester: 1,
+    cgpa: 8.1
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de667'),
+    rollno: 2,
+    name: 'Bina',
+    department: 'BCA',
+    semester: 3,
+    cgpa: 7.5
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de668'),
+    rollno: 3,
+    name: 'Charan',
+    department: 'MCA',
+    semester: 1,
+    cgpa: 8.7
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de669'),
+    rollno: 4,
+    name: 'Diya',
+    department: 'BSc',
+    semester: 1,
+    cgpa: 6.9
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66a'),
+    rollno: 5,
+    name: 'Eshan',
+    department: 'MCA',
+    semester: 1,
+    cgpa: 8.3
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66b'),
+    rollno: 6,
+    name: 'Fathima',
+    department: 'BCA',
+    semester: 2,
+    cgpa: 7.8
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66c'),
+    rollno: 7,
+    name: 'Gokul',
+    department: 'MCA',
+    semester: 1,
+    cgpa: 8
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66d'),
+    rollno: 8,
+    name: 'Hima',
+    department: 'BSc',
+    semester: 4,
+    cgpa: 7.2
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66e'),
+    rollno: 9,
+    name: 'Irshad',
+    department: 'MCA',
+    semester: 1,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('69b914b6466cc4e35b8de66f'),
+    rollno: 10,
+    name: 'Jinu',
+    department: 'BCA',
+    semester: 1,
+    cgpa: 7
+  }
+]
+studentDB> 
+
